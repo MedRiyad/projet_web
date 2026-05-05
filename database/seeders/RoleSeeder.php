@@ -24,5 +24,13 @@ class RoleSeeder extends Seeder
             'password' => Hash::make('password'),
         ]);
         $admin->assignRole('admin');
+
+        // Créer un compte reviewer1
+        $reviewer1 = User::create([
+            'name' => 'reviewer1',
+            'email' => 'reviewer1@journal.com',
+            'password' => Hash::make('password'),
+        ]);
+        $reviewer1->assignRole('reviewer');
     }
 }
