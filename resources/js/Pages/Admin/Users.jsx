@@ -1,10 +1,17 @@
 import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout';
 import TokenManager from '@/Components/TokenManager';
 import { Head, Link, useForm, usePage } from '@inertiajs/react';
+import { Select } from '@/components/base/select/select';
 
 function UserRow({ user }) {
     const initialRole = user.roles?.[0]?.name ?? 'auteur';
     const { data, setData, patch, delete: destroy, processing } = useForm({ role: initialRole });
+
+    const roleItems = [
+        { id: 'admin', label: 'Admin' },
+        { id: 'auteur', label: 'Auteur' },
+        { id: 'reviewer', label: 'Reviewer' },
+    ];
 
     const updateRole = (e) => {
         e.preventDefault();
@@ -35,17 +42,14 @@ function UserRow({ user }) {
             </td>
             <td className="whitespace-nowrap px-4 py-4 text-sm">
                 <form onSubmit={updateRole} className="flex flex-col gap-2 sm:flex-row sm:items-center">
-                    <select
-                        name="role"
-                        value={data.role}
-                        onChange={(e) => setData('role', e.target.value)}
-                        className="rounded-md border-gray-300 px-2 py-1 text-sm focus:border-gray-500 focus:ring-gray-500"
+                    <Select
+                        selectedKey={data.role}
+                        onSelectionChange={(key) => setData('role', key)}
+                        items={roleItems}
+                        className="flex-1"
                     >
-                        <option value="admin">Admin</option>
-                        <option value="editeur">Éditeur</option>
-                        <option value="auteur">Auteur</option>
-                        <option value="reviewer">Reviewer</option>
-                    </select>
+                        {(item) => <Select.Item key={item.id}>{item.label}</Select.Item>}
+                    </Select>
                     <button
                         type="submit"
                         disabled={processing}

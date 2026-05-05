@@ -15,7 +15,7 @@ export default function VerifyEmail({ status }) {
         <GuestLayout>
             <Head title="Email Verification" />
 
-            <div className="mb-4 text-sm text-gray-600">
+            <div className="mb-4 text-sm text-white">
                 Merci de vous être inscrit(e) ! Avant de commencer, pourriez-vous vérifier votre adresse courriel en cliquant sur le lien que nous venons de vous envoyer ?
                 Si vous n’avez pas reçu ce courriel, nous vous en enverrons un autre avec plaisir.
             </div>
@@ -36,7 +36,7 @@ export default function VerifyEmail({ status }) {
                         href={route('logout')}
                         method="post"
                         as="button"
-                        className="rounded-md text-sm text-gray-600 underline hover:text-gray-900 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2"
+                        className="rounded-md text-sm text-text-secondary underline hover:text-text-primary focus:outline-none focus:ring-2 focus:ring-focus focus:ring-offset-2"
                     >
                         Se déconnecter
                     </Link>

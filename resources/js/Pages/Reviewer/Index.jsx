@@ -1,12 +1,19 @@
 import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout';
 import PrimaryButton from '@/Components/PrimaryButton';
 import { Head, useForm, usePage } from '@inertiajs/react';
+import { Select } from '@/components/base/select/select';
 
 function ReviewRow({ review }) {
     const { data, setData, post, processing, reset, errors } = useForm({
         commentaire: '',
         decision: 'accepte',
     });
+
+    const decisionItems = [
+        { id: 'accepte', label: '✅ Accepter' },
+        { id: 'accepte_correction', label: '⚠️ Accepter avec corrections' },
+        { id: 'rejete', label: '❌ Rejeter' },
+    ];
 
     const submit = (e) => {
         e.preventDefault();
@@ -18,31 +25,31 @@ function ReviewRow({ review }) {
 
     return (
         <tr>
-            <td className="whitespace-nowrap px-4 py-4 text-sm text-gray-700">{review.id}</td>
-            <td className="whitespace-nowrap px-4 py-4 text-sm text-gray-700">{review.article?.titre}</td>
-            <td className="px-4 py-4 text-sm text-gray-700">{review.article?.abstract?.slice(0, 80)}{review.article?.abstract?.length > 80 ? '...' : ''}</td>
-            <td className="whitespace-nowrap px-4 py-4 text-sm text-gray-700">
+            <td className="whitespace-nowrap px-4 py-4 text-sm text-table-text">{review.id}</td>
+            <td className="max-w-[220px] break-words whitespace-normal px-4 py-4 text-sm text-table-text">{review.article?.titre}</td>
+            <td className="max-w-[320px] break-words whitespace-normal px-4 py-4 text-sm text-table-text">{review.article?.abstract?.slice(0, 80)}{review.article?.abstract?.length > 80 ? '...' : ''}</td>
+            <td className="whitespace-nowrap px-4 py-4 text-sm text-table-text">
                 <a
                     href={`/storage/${review.article?.fichier_pdf}`}
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex items-center rounded-md border border-slate-300 bg-slate-50 px-3 py-1.5 text-sm text-slate-700 hover:bg-slate-100"
+                    className="inline-flex items-center rounded-md border border-button-secondary-border bg-button-secondary-bg px-3 py-1.5 text-sm text-button-secondary-color hover:bg-button-secondary-hover-bg"
                 >
                     PDF
                 </a>
             </td>
             <td className="whitespace-nowrap px-4 py-4 text-sm">
                 {review.decision == null ? (
-                    <span className="inline-flex rounded-full bg-yellow-100 px-2 py-1 text-xs font-semibold text-yellow-800">En attente</span>
+                    <span className="inline-flex rounded-full bg-badge-warning-bg px-2 py-1 text-xs font-semibold text-badge-warning-text">En attente</span>
                 ) : review.decision === 'accepte' ? (
-                    <span className="inline-flex rounded-full bg-green-100 px-2 py-1 text-xs font-semibold text-green-800">Accepté</span>
+                    <span className="inline-flex rounded-full bg-badge-success-bg px-2 py-1 text-xs font-semibold text-badge-success-text">Accepté</span>
                 ) : review.decision === 'accepte_correction' ? (
-                    <span className="inline-flex rounded-full bg-gray-100 px-2 py-1 text-xs font-semibold text-gray-800">Correction</span>
+                    <span className="inline-flex rounded-full bg-badge-default-bg px-2 py-1 text-xs font-semibold text-badge-default-text">Correction</span>
                 ) : (
-                    <span className="inline-flex rounded-full bg-red-100 px-2 py-1 text-xs font-semibold text-red-800">Rejeté</span>
+                    <span className="inline-flex rounded-full bg-badge-danger-bg px-2 py-1 text-xs font-semibold text-badge-danger-text">Rejeté</span>
                 )}
             </td>
-            <td className="px-4 py-4 text-sm text-gray-700">
+            <td className="px-4 py-4 text-sm text-table-text">
                 {review.decision == null ? (
                     <form onSubmit={submit} className="space-y-3">
                         <textarea
@@ -53,15 +60,14 @@ function ReviewRow({ review }) {
                             className="block w-full rounded-md border-gray-300 px-3 py-2 text-sm shadow-sm focus:border-indigo-500 focus:ring-indigo-500"
                         />
                         <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
-                            <select
-                                value={data.decision}
-                                onChange={(e) => setData('decision', e.target.value)}
-                                className="rounded-md border border-gray-300 bg-white px-3 py-2 text-sm shadow-sm focus:border-indigo-500 focus:ring-indigo-500"
+                            <Select
+                                selectedKey={data.decision}
+                                onSelectionChange={(key) => setData('decision', key)}
+                                items={decisionItems}
+                                className="flex-1"
                             >
-                                <option value="accepte">✅ Accepter</option>
-                                <option value="accepte_correction">⚠️ Accepter avec corrections</option>
-                                <option value="rejete">❌ Rejeter</option>
-                            </select>
+                                {(item) => <Select.Item key={item.id}>{item.label}</Select.Item>}
+                            </Select>
                             <PrimaryButton disabled={processing}>Évaluer</PrimaryButton>
                         </div>
                         <p className="text-sm text-red-600">{errors.commentaire}</p>
@@ -88,7 +94,7 @@ export default function Index({ reviews }) {
                     </div>
 
                     <div className="overflow-x-auto">
-                        <table className="min-w-full divide-y divide-gray-200">
+                        <table className="min-w-full table-auto divide-y divide-gray-200">
                             <thead className="bg-gray-50">
                                 <tr>
                                     <th className="px-4 py-3 text-left text-xs font-semibold uppercase tracking-wide text-gray-500">#</th>

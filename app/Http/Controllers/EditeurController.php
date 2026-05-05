@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Article;
 use App\Models\User;
+use App\Notifications\ReviewerAssigned;
 use Illuminate\Http\Request;
 use Inertia\Inertia;
 use Inertia\Response;
@@ -32,6 +33,11 @@ class EditeurController extends Controller
         ]);
 
         $article->update(['statut' => 'en_evaluation']);
+
+        $reviewer = User::find($request->reviewer_id);
+        if ($reviewer) {
+            $reviewer->notify(new ReviewerAssigned($article));
+        }
 
         return redirect()->route('editeur.index')
             ->with('success', 'Reviewer assigné avec succès !');

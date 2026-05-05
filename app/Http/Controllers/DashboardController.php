@@ -39,34 +39,9 @@ class DashboardController extends Controller
                 'totalUsers'    => $totalUsers,
                 'heatmapData'   => $heatmapData,
             ]);
-        } elseif ($user->hasRole('editeur')) {
-            $soumissions     = \App\Models\Article::where('statut', 'soumis')->count();
-            $en_evaluation   = \App\Models\Article::where('statut', 'en_evaluation')->count();
-            $decisions_prises = \App\Models\Article::whereIn('statut', ['accepte', 'rejete', 'correction'])->count();
-
-            // Heatmap data: articles processed per day (status changed)
-            $heatmapData = \App\Models\Article::selectRaw('DATE(updated_at) as date, COUNT(*) as count')
-                ->where('updated_at', '>=', now()->subDays(365))
-                ->where('statut', '!=', 'soumis')
-                ->groupBy('date')
-                ->orderBy('date')
-                ->get()
-                ->map(function ($item) {
-                    return [
-                        'date' => $item->date,
-                        'count' => $item->count,
-                    ];
-                });
-
-            return Inertia::render('Dashboards/Editeur', [
-                'soumissions'     => $soumissions,
-                'en_evaluation'   => $en_evaluation,
-                'decisions_prises' => $decisions_prises,
-                'heatmapData'     => $heatmapData,
-            ]);
-        } elseif ($user->hasRole('reviewer')) {
-            $articles_a_evaluer     = \App\Models\Article::where('statut', 'en_evaluation')->count();
-            $evaluations_terminées  = \App\Models\Article::whereIn('statut', ['accepte', 'rejete', 'correction'])->count();
+        } elseif ($user->hasRole('reviewer') || $user->hasRole('editeur')) {
+            $articles_a_evaluer     = \App\Models\Review::where('user_id', $user->id)->whereNull('decision')->count();
+            $evaluations_terminées  = \App\Models\Review::where('user_id', $user->id)->whereNotNull('decision')->count();
 
             // Heatmap data: reviews submitted per day
             $heatmapData = \App\Models\Review::selectRaw('DATE(created_at) as date, COUNT(*) as count')

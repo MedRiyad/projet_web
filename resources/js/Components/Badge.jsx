@@ -2,12 +2,12 @@ import { cn } from '@/lib/utils';
 
 export function Badge({ className, variant = 'default', ...props }) {
   const variants = {
-    default: 'bg-indigo-100 text-indigo-800',
-    secondary: 'bg-slate-100 text-slate-800',
-    success: 'bg-emerald-100 text-emerald-800',
-    warning: 'bg-amber-100 text-amber-800',
-    danger: 'bg-red-100 text-red-800',
-    info: 'bg-gray-100 text-gray-800',
+    default: 'bg-badge-default-bg text-badge-default-text border border-badge-default-border',
+    secondary: 'bg-badge-default-bg text-badge-default-text border border-badge-default-border',
+    success: 'bg-badge-success-bg text-badge-success-text border border-badge-success-border',
+    warning: 'bg-badge-warning-bg text-badge-warning-text border border-badge-warning-border',
+    danger: 'bg-badge-danger-bg text-badge-danger-text border border-badge-danger-border',
+    info: 'bg-badge-info-bg text-badge-info-text border border-badge-info-border',
   };
 
   return (

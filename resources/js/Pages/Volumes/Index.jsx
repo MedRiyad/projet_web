@@ -49,7 +49,7 @@ export default function Index({ volumes }) {
                                 value={data.titre}
                                 onChange={(e) => setData('titre', e.target.value)}
                                 placeholder="Titre ex: Vol. 1"
-                                className="w-full rounded-md border border-gray-300 px-3 py-2 shadow-sm focus:border-indigo-500 focus:ring-indigo-500"
+                                className="w-full rounded-md border border-input-border px-3 py-2 shadow-sm focus:border-input-border-focus focus:ring-input-ring-focus"
                             />
                             <p className="mt-1 text-sm text-red-600">{errors.titre}</p>
                         </div>
@@ -60,7 +60,7 @@ export default function Index({ volumes }) {
                                 value={data.annee}
                                 onChange={(e) => setData('annee', e.target.value)}
                                 placeholder="Année ex: 2024"
-                                className="w-full rounded-md border border-gray-300 px-3 py-2 shadow-sm focus:border-indigo-500 focus:ring-indigo-500"
+                                className="w-full rounded-md border border-input-border px-3 py-2 shadow-sm focus:border-input-border-focus focus:ring-input-ring-focus"
                             />
                             <p className="mt-1 text-sm text-red-600">{errors.annee}</p>
                         </div>
@@ -71,7 +71,7 @@ export default function Index({ volumes }) {
                                 value={data.numero}
                                 onChange={(e) => setData('numero', e.target.value)}
                                 placeholder="Numéro ex: 1"
-                                className="w-full rounded-md border border-gray-300 px-3 py-2 shadow-sm focus:border-indigo-500 focus:ring-indigo-500"
+                                className="w-full rounded-md border border-input-border px-3 py-2 shadow-sm focus:border-input-border-focus focus:ring-input-ring-focus"
                             />
                             <p className="mt-1 text-sm text-red-600">{errors.numero}</p>
                         </div>
@@ -81,13 +81,13 @@ export default function Index({ volumes }) {
 
                 <div className="space-y-4">
                     {volumes.length === 0 ? (
-                        <div className="rounded-lg border border-dashed border-gray-300 bg-gray-50 p-6 text-center text-sm text-gray-500">
+                        <div className="rounded-lg border border-dashed border-input-border bg-panel-bg p-6 text-center text-sm text-text-muted">
                             Aucun volume créé pour le moment.
                         </div>
                     ) : (
                         volumes.map((volume) => (
-                            <div key={volume.id} className="rounded-lg border border-gray-200 bg-white shadow-sm">
-                                <div className="flex flex-col gap-4 border-b border-gray-200 px-6 py-4 sm:flex-row sm:items-center sm:justify-between">
+                            <div key={volume.id} className="rounded-lg border border-card-border bg-card-bg shadow-card">
+                                <div className="flex flex-col gap-4 border-b border-divider px-6 py-4 sm:flex-row sm:items-center sm:justify-between">
                                     <div>
                                         <h3 className="text-lg font-semibold text-gray-900">
                                             {volume.titre} — Année {volume.annee} — N° {volume.numero}
@@ -116,9 +116,9 @@ export default function Index({ volumes }) {
                                                 <tbody className="divide-y divide-gray-200 bg-white">
                                                     {volume.articles.map((article) => (
                                                         <tr key={article.id}>
-                                                            <td className="px-4 py-3 text-sm text-gray-700">{article.titre}</td>
-                                                            <td className="px-4 py-3 text-sm text-gray-700">{article.auteur?.name ?? '-'}</td>
-                                                            <td className="px-4 py-3 text-sm text-gray-700">{article.statut}</td>
+                                                            <td className="px-4 py-3 text-sm text-table-text">{article.titre}</td>
+                                                            <td className="px-4 py-3 text-sm text-table-text">{article.auteur?.name ?? '-'}</td>
+                                                            <td className="px-4 py-3 text-sm text-table-text">{article.statut}</td>
                                                         </tr>
                                                     ))}
                                                 </tbody>

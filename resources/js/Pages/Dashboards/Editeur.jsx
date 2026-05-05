@@ -23,7 +23,7 @@ export default function Editeur({ soumissions, en_evaluation, decisions_prises, 
                     </div>
                 </div>
 
-                <Heatmap data={heatmapData || []} title="Contributions (Articles évalués)" />
+                {/* <Heatmap data={heatmapData || []} title="Contributions (Articles évalués)" /> */}
             </div>
         </AuthenticatedLayout>
     );

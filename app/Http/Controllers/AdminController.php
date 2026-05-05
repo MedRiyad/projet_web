@@ -19,6 +19,7 @@ class AdminController extends Controller
         $enEvaluation  = Article::where('statut', 'en_evaluation')->count();
         $totalUsers    = User::count();
         $volumes       = \App\Models\Volume::orderBy('annee', 'desc')->get();
+        $reviewers     = User::role('reviewer')->get();
 
         return Inertia::render('Admin/Index', [
             'articles'      => $articles,
@@ -26,7 +27,7 @@ class AdminController extends Controller
             'acceptes'      => $acceptes,
             'enEvaluation'  => $enEvaluation,
             'totalUsers'    => $totalUsers,
-            'volumes'       => $volumes,
+            'reviewers'     => $reviewers,
         ]);
     }
 
@@ -56,7 +57,7 @@ class AdminController extends Controller
     public function updateRole(Request $request, User $user)
     {
         $request->validate([
-            'role' => 'required|in:admin,editeur,auteur,reviewer',
+            'role' => 'required|in:admin,auteur,reviewer',
         ]);
 
         $user->syncRoles([$request->role]);
@@ -84,7 +85,7 @@ class AdminController extends Controller
             'name'     => 'required|string|max:255',
             'email'    => 'required|email|unique:users',
             'password' => 'required|min:6',
-            'role'     => 'required|in:admin,editeur,auteur,reviewer',
+            'role'     => 'required|in:admin,auteur,reviewer',
         ]);
 
         $user = User::create([

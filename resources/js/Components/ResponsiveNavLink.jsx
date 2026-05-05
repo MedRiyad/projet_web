@@ -11,8 +11,8 @@ export default function ResponsiveNavLink({
             {...props}
             className={`flex w-full items-start border-l-4 py-2 pe-4 ps-3 ${
                 active
-                    ? 'border-gray-400 bg-gray-50 text-gray-700 focus:border-gray-700 focus:bg-gray-100 focus:text-gray-800'
-                    : 'border-transparent text-gray-600 hover:border-gray-300 hover:bg-gray-50 hover:text-gray-800 focus:border-gray-300 focus:bg-gray-50 focus:text-gray-800'
+                    ? 'border-nav-active-border bg-nav-active-bg text-nav-active-text focus:border-nav-active-border focus:bg-nav-active-bg focus:text-nav-active-text'
+                    : 'border-transparent text-nav-resting-text hover:border-nav-hover-bg hover:bg-nav-hover-bg hover:text-nav-hover-text focus:border-nav-hover-bg focus:bg-nav-hover-bg focus:text-nav-hover-text'
             } text-base font-medium transition duration-150 ease-in-out focus:outline-none ${className}`}
         >
             {children}

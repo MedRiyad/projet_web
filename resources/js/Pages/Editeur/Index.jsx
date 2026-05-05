@@ -1,9 +1,15 @@
 import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout';
 import PrimaryButton from '@/Components/PrimaryButton';
 import { Head, useForm, usePage } from '@inertiajs/react';
+import { Select } from '@/components/base/select/select';
 
 function AssignReviewerForm({ article, reviewers }) {
     const { data, setData, post, processing, reset } = useForm({ reviewer_id: reviewers[0]?.id ?? '' });
+
+    const reviewerItems = reviewers.map((reviewer) => ({
+        id: reviewer.id,
+        label: reviewer.name,
+    }));
 
     const submit = (e) => {
         e.preventDefault();
@@ -15,17 +21,14 @@ function AssignReviewerForm({ article, reviewers }) {
 
     return (
         <form onSubmit={submit} className="flex flex-col gap-3 rounded border border-gray-200 bg-gray-50 p-4">
-            <select
-                value={data.reviewer_id}
-                onChange={(e) => setData('reviewer_id', e.target.value)}
-                className="rounded-md border border-gray-300 bg-white px-3 py-2 text-sm shadow-sm focus:border-indigo-500 focus:ring-indigo-500"
+            <Select
+                selectedKey={data.reviewer_id}
+                onSelectionChange={(key) => setData('reviewer_id', key)}
+                items={reviewerItems}
+                placeholder="Sélectionner un reviewer"
             >
-                {reviewers.map((reviewer) => (
-                    <option key={reviewer.id} value={reviewer.id}>
-                        {reviewer.name}
-                    </option>
-                ))}
-            </select>
+                {(item) => <Select.Item key={item.id}>{item.label}</Select.Item>}
+            </Select>
             <PrimaryButton disabled={processing}>Assigner Reviewer</PrimaryButton>
         </form>
     );
@@ -66,9 +69,9 @@ export default function Index({ articles, reviewers }) {
                                 ) : (
                                     articles.map((article) => (
                                         <tr key={article.id}>
-                                            <td className="px-4 py-4 text-sm text-gray-700">{article.id}</td>
-                                            <td className="px-4 py-4 text-sm text-gray-700">{article.titre}</td>
-                                            <td className="px-4 py-4 text-sm text-gray-700">{article.auteur?.name}</td>
+                                            <td className="px-4 py-4 text-sm text-table-text">{article.id}</td>
+                                            <td className="px-4 py-4 text-sm text-table-text">{article.titre}</td>
+                                            <td className="px-4 py-4 text-sm text-table-text">{article.auteur?.name}</td>
                                             <td className="px-4 py-4 text-sm">
                                                 <span className={`inline-flex rounded-full px-2 py-1 text-xs font-semibold ${
                                                     article.statut === 'soumis'
@@ -84,8 +87,8 @@ export default function Index({ articles, reviewers }) {
                                                     {article.statut.replace('_', ' ')}
                                                 </span>
                                             </td>
-                                            <td className="px-4 py-4 text-sm text-gray-700">{new Date(article.created_at).toLocaleDateString('fr-FR')}</td>
-                                            <td className="px-4 py-4 text-sm text-gray-700 space-y-2">
+                                            <td className="px-4 py-4 text-sm text-table-text">{new Date(article.created_at).toLocaleDateString('fr-FR')}</td>
+                                            <td className="px-4 py-4 text-sm text-table-text space-y-2">
                                                 <a
                                                     href={`/storage/${article.fichier_pdf}`}
                                                     target="_blank"

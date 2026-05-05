@@ -3,6 +3,7 @@ import InputLabel from '@/Components/InputLabel';
 import PrimaryButton from '@/Components/PrimaryButton';
 import TextInput from '@/Components/TextInput';
 import { Head, Link, useForm } from '@inertiajs/react';
+import { Select } from '@/components/base/select/select';
 
 export default function UsersCreate() {
     const { data, setData, post, processing, errors } = useForm({
@@ -11,6 +12,12 @@ export default function UsersCreate() {
         password: '',
         role: 'auteur',
     });
+
+    const roleItems = [
+        { id: 'admin', label: 'Admin' },
+        { id: 'auteur', label: 'Auteur' },
+        { id: 'reviewer', label: 'Reviewer' },
+    ];
 
     const submit = (e) => {
         e.preventDefault();
@@ -68,18 +75,13 @@ export default function UsersCreate() {
 
                         <div>
                             <InputLabel htmlFor="role" value="Rôle" />
-                            <select
-                                id="role"
-                                name="role"
-                                value={data.role}
-                                onChange={(e) => setData('role', e.target.value)}
-                                className="mt-1 block w-full rounded-md border-gray-300 bg-white text-sm shadow-sm focus:border-gray-500 focus:ring-gray-500"
+                            <Select
+                                selectedKey={data.role}
+                                onSelectionChange={(key) => setData('role', key)}
+                                items={roleItems}
                             >
-                                <option value="admin">Admin</option>
-                                <option value="editeur">Éditeur</option>
-                                <option value="auteur">Auteur</option>
-                                <option value="reviewer">Reviewer</option>
-                            </select>
+                                {(item) => <Select.Item key={item.id}>{item.label}</Select.Item>}
+                            </Select>
                         </div>
 
                         <div className="flex items-center justify-end gap-3">

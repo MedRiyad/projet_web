@@ -3,7 +3,10 @@
 namespace App\Http\Controllers;
 
 use App\Models\Article;
+use App\Models\User;
+use App\Notifications\ArticleSubmitted;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Notification;
 use Inertia\Inertia;
 use Inertia\Response;
 
@@ -33,13 +36,15 @@ class ArticleController extends Controller
 
         $path = $request->file('fichier_pdf')->store('articles', 'public');
 
-        Article::create([
+        $article = Article::create([
             'user_id'     => auth()->id(),
             'titre'       => $request->titre,
             'abstract'    => $request->abstract,
             'fichier_pdf' => $path,
             'statut'      => 'soumis',
         ]);
+
+        Notification::send(User::role('admin')->get(), new ArticleSubmitted($article));
 
         return redirect()->route('articles.index')
             ->with('success', 'Article soumis avec succès !');

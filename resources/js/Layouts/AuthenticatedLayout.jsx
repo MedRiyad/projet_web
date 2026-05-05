@@ -20,6 +20,8 @@ import { useState, useRef, useEffect } from 'react';
 export default function AuthenticatedLayout({ children }) {
   const user = usePage().props.auth.user;
   const flash = usePage().props.flash;
+  const pendingReviewCount = usePage().props.pendingReviewCount ?? 0;
+  const pendingAdminCount = usePage().props.pendingAdminCount ?? 0;
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const sidebarRef = useRef(null);
   const currentRoute = route().current();
@@ -75,6 +77,7 @@ export default function AuthenticatedLayout({ children }) {
       href: route('admin.index'),
       icon: BarChart3,
       active: currentRoute === 'admin.index',
+      pending: pendingAdminCount,
     });
     navItems.push({
       label: 'Utilisateurs',
@@ -84,21 +87,15 @@ export default function AuthenticatedLayout({ children }) {
     });
   }
 
-  if (user?.roles?.some((r) => r.name === 'editeur')) {
-    navItems.push({
-      label: 'Évaluer des Articles',
-      href: route('editeur.index'),
-      icon: PenTool,
-      active: currentRoute === 'editeur.index',
-    });
-  }
+  const canReview = user?.roles?.some((r) => r.name === 'reviewer' || r.name === 'editeur');
 
-  if (user?.roles?.some((r) => r.name === 'reviewer')) {
+  if (canReview) {
     navItems.push({
       label: 'Mes Évaluations',
       href: route('reviewer.index'),
       icon: CheckSquare,
       active: currentRoute === 'reviewer.index',
+      pending: pendingReviewCount,
     });
   }
 
@@ -135,7 +132,7 @@ export default function AuthenticatedLayout({ children }) {
               <Link
                 key={item.href}
                 href={item.href}
-                className={`flex items-center gap-3 rounded-lg px-4 py-3 text-sm font-medium transition-colors ${
+                className={`relative flex items-center gap-3 rounded-lg px-4 py-3 text-sm font-medium transition-colors ${
                   item.active
                     ? 'bg-gray-600 text-white'
                     : 'text-slate-300 hover:bg-slate-800'
@@ -143,6 +140,9 @@ export default function AuthenticatedLayout({ children }) {
               >
                 <Icon className="h-5 w-5 flex-shrink-0" />
                 {sidebarOpen && <span>{item.label}</span>}
+                {item.pending > 0 && (
+                  <span className="absolute right-3 top-3 h-2.5 w-2.5 rounded-full bg-red-500 ring-1 ring-white" />
+                )}
               </Link>
             );
           })}

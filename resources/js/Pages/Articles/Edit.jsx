@@ -53,7 +53,7 @@ export default function Edit({ article }) {
                         <div className="flex items-center justify-end gap-3">
                             <Link
                                 href={route('articles.index')}
-                                className="rounded-md border border-gray-300 bg-white px-4 py-2 text-sm text-gray-700 hover:bg-gray-50"
+                                className="rounded-md border border-button-secondary-border bg-button-secondary-bg px-4 py-2 text-sm text-button-secondary-color hover:bg-button-secondary-hover-bg"
                             >
                                 Annuler
                             </Link>

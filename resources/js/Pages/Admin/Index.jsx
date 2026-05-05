@@ -1,5 +1,6 @@
 import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout';
 import { Head, Link, useForm, usePage } from '@inertiajs/react';
+import { Select } from '@/components/base/select/select';
 
 function statusBadge(statut) {
     switch (statut) {
@@ -25,8 +26,51 @@ function decisionLabel(decision) {
     return 'En attente';
 }
 
+function AssignReviewerForm({ article, reviewers }) {
+    const { data, setData, post, processing, reset } = useForm({ reviewer_id: reviewers[0]?.id ?? '' });
+
+    const reviewerItems = reviewers.map((reviewer) => ({
+        id: reviewer.id,
+        label: reviewer.name,
+    }));
+
+    const submit = (e) => {
+        e.preventDefault();
+        post(route('editeur.assign', article.id), {
+            onFinish: () => reset('reviewer_id'),
+            preserveScroll: true,
+        });
+    };
+
+    return (
+        <form onSubmit={submit} className="flex flex-col gap-3 rounded border border-gray-200 bg-gray-50 p-4">
+            <Select
+                selectedKey={data.reviewer_id}
+                onSelectionChange={(key) => setData('reviewer_id', key)}
+                items={reviewerItems}
+                placeholder="Sélectionner un reviewer"
+            >
+                {(item) => <Select.Item key={item.id}>{item.label}</Select.Item>}
+            </Select>
+            <button
+                type="submit"
+                disabled={processing}
+                className="rounded bg-blue-600 px-3 py-1.5 text-sm font-medium text-white hover:bg-blue-700 disabled:opacity-50"
+            >
+                Assigner Reviewer
+            </button>
+        </form>
+    );
+}
+
 function DecisionForm({ article }) {
     const { data, setData, post, processing } = useForm({ statut: 'accepte' });
+
+    const statutItems = [
+        { id: 'accepte', label: '✅ Accepter l\'article' },
+        { id: 'correction', label: '⚠️ Demander des corrections' },
+        { id: 'rejete', label: '❌ Rejeter l\'article' },
+    ];
 
     const submit = (e) => {
         e.preventDefault();
@@ -38,16 +82,13 @@ function DecisionForm({ article }) {
 
     return (
         <form onSubmit={submit} className="space-y-2">
-            <select
-                name="statut"
-                value={data.statut}
-                onChange={(e) => setData('statut', e.target.value)}
-                className="rounded-md border-gray-300 text-sm focus:border-gray-500 focus:ring-gray-500"
+            <Select
+                selectedKey={data.statut}
+                onSelectionChange={(key) => setData('statut', key)}
+                items={statutItems}
             >
-                <option value="accepte">✅ Accepter l'article</option>
-                <option value="correction">⚠️ Demander des corrections</option>
-                <option value="rejete">❌ Rejeter l'article</option>
-            </select>
+                {(item) => <Select.Item key={item.id}>{item.label}</Select.Item>}
+            </Select>
             <button
                 type="submit"
                 disabled={processing}
@@ -59,45 +100,7 @@ function DecisionForm({ article }) {
     );
 }
 
-function VolumeForm({ article, volumes }) {
-    const volumeId = article.volume ? article.volume.id : '';
-    const { data, setData, post, processing } = useForm({ volume_id: volumeId });
-
-    const submit = (e) => {
-        e.preventDefault();
-
-        post(route('volumes.assign', article.id), {
-            preserveScroll: true,
-        });
-    };
-
-    return (
-        <form onSubmit={submit} className="space-y-2">
-            <select
-                name="volume_id"
-                value={data.volume_id}
-                onChange={(e) => setData('volume_id', e.target.value)}
-                className="rounded-md border-gray-300 text-sm focus:border-gray-500 focus:ring-gray-500"
-            >
-                <option value="">— Aucun volume —</option>
-                {volumes.map((volume) => (
-                    <option key={volume.id} value={volume.id}>
-                        {volume.titre} ({volume.annee} — N°{volume.numero})
-                    </option>
-                ))}
-            </select>
-            <button
-                type="submit"
-                disabled={processing}
-                className="rounded bg-slate-600 px-3 py-1.5 text-sm font-medium text-white hover:bg-slate-700 disabled:opacity-50"
-            >
-                Assigner
-            </button>
-        </form>
-    );
-}
-
-export default function Index({ articles, totalArticles, acceptes, enEvaluation, totalUsers, volumes }) {
+export default function Index({ articles, totalArticles, acceptes, enEvaluation, totalUsers, reviewers }) {
     const flash = usePage().props.flash;
 
     return (
@@ -106,19 +109,19 @@ export default function Index({ articles, totalArticles, acceptes, enEvaluation,
 
             <div className="space-y-6 px-4 py-6 sm:px-6 lg:px-8">
                 <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-                    <div className="rounded-lg bg-red-500 p-5 text-white shadow-sm">
+                    <div className="rounded-lg bg-kpi-bg p-5 shadow-card border border-kpi-border shadow-sm">
                         <p className="text-sm">Total Articles</p>
                         <p className="mt-2 text-3xl font-semibold">{totalArticles}</p>
                     </div>
-                    <div className="rounded-lg bg-green-500 p-5 text-white shadow-sm">
+                    <div className="rounded-lg bg-kpi-bg p-5 shadow-card border border-kpi-border shadow-sm">
                         <p className="text-sm">Acceptés</p>
                         <p className="mt-2 text-3xl font-semibold">{acceptes}</p>
                     </div>
-                    <div className="rounded-lg bg-yellow-500 p-5 text-white shadow-sm">
+                    <div className="rounded-lg bg-kpi-bg p-5 shadow-card border border-kpi-border shadow-sm">
                         <p className="text-sm">En évaluation</p>
                         <p className="mt-2 text-3xl font-semibold">{enEvaluation}</p>
                     </div>
-                    <div className="rounded-lg bg-sky-500 p-5 text-white shadow-sm">
+                    <div className="rounded-lg bg-kpi-bg p-5 shadow-card border border-kpi-border shadow-sm">
                         <p className="text-sm">Utilisateurs</p>
                         <p className="mt-2 text-3xl font-semibold">{totalUsers}</p>
                     </div>
@@ -199,19 +202,10 @@ export default function Index({ articles, totalArticles, acceptes, enEvaluation,
                                                         rel="noreferrer"
                                                         className="inline-flex items-center justify-center rounded-md border border-slate-300 bg-slate-50 px-3 py-1.5 text-sm text-slate-700 hover:bg-slate-100"
                                                     >
-                                                        PDF
+                                                        Lire
                                                     </a>
+                                                    {article.statut === 'soumis' && <AssignReviewerForm article={article} reviewers={reviewers} />}
                                                     {article.statut === 'en_evaluation' && <DecisionForm article={article} />}
-                                                    {article.statut === 'accepte' && (
-                                                        <div className="space-y-2">
-                                                            {article.volume && (
-                                                                <div className="rounded-md border border-slate-200 bg-slate-50 px-3 py-2 text-sm text-slate-700">
-                                                                    Volume actuel : <strong>{article.volume.titre}</strong>
-                                                                </div>
-                                                            )}
-                                                            <VolumeForm article={article} volumes={volumes} />
-                                                        </div>
-                                                    )}
                                                 </div>
                                             </td>
                                         </tr>

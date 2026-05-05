@@ -39,7 +39,7 @@ class TokenController extends Controller
     public function create(Request $request): JsonResponse
     {
         $validated = $request->validate([
-            'role_name' => 'required|string|in:admin,editeur,reviewer,auteur,viewer',
+            'role_name' => 'required|string|in:admin,reviewer,auteur,viewer',
             'uses_limit' => 'nullable|integer|min:1',
         ]);
 

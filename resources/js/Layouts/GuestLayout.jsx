@@ -21,7 +21,7 @@ export default function GuestLayout({ children }) {
         <div className="w-full max-w-md">
           {/* Gradient Card */}
           <div className="relative">
-            <div className="absolute -inset-1 bg-gradient-to-r from-indigo-500 to-blue-500 rounded-xl blur opacity-20"></div>
+            <div className="absolute -inset-1 bg-gradient-to-r  rounded-xl opacity-20"></div>
             <div className="relative bg-slate-800 rounded-xl border border-slate-700 p-8 backdrop-blur-xl">
               {children}
             </div>
@@ -32,7 +32,7 @@ export default function GuestLayout({ children }) {
       {/* Footer */}
       <footer className="border-t border-slate-700/50 py-6 px-4">
         <div className="text-center text-sm text-slate-400">
-          © 2026 Journal Scientifique — Tous droits réservés
+          Made with ❤️
         </div>
       </footer>
     </div>

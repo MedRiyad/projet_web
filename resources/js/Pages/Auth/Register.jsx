@@ -26,7 +26,7 @@ export default function Register() {
         <GuestLayout>
             <Head title="S'inscrire" />
 
-            <form onSubmit={submit} className="space-y-6">
+            <form onSubmit={submit} className="space-y-6 text-white">
                 <div className="space-y-2">
                     <h1 className="text-2xl font-semibold text-white">Créer un compte</h1>
                     <p className="text-sm text-slate-300">Inscrivez-vous pour soumettre, évaluer et lire les publications scientifiques.</p>

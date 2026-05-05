@@ -31,7 +31,7 @@ export default function Login({ status, canResetPassword }) {
                 </div>
             )}
 
-            <form onSubmit={submit} className="space-y-6">
+            <form onSubmit={submit} className="space-y-6 text-white">
                 <div className="space-y-2">
                     <h1 className="text-2xl font-semibold text-white">Se connecter</h1>
                     <p className="text-sm text-slate-300">Accédez à votre espace pour gérer vos articles et consulter les publications.</p>

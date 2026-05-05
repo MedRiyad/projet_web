@@ -1,6 +1,7 @@
 import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout';
 import { Head, Link, usePage, useForm } from '@inertiajs/react';
-import { Eye } from 'lucide-react';
+import { Eye, Search } from 'lucide-react';
+import { Select } from '@/components/base/select/select';
 
 export default function Index({ articles, volumes, annees, filters }) {
     const flash = usePage().props.flash;
@@ -9,6 +10,22 @@ export default function Index({ articles, volumes, annees, filters }) {
         annee: filters.annee || '',
         search: filters.search || '',
     });
+
+    const volumeItems = [
+        { id: '', label: '— Tous les volumes —' },
+        ...volumes.map((volume) => ({
+            id: volume.id,
+            label: `${volume.titre} (${volume.annee} — N°${volume.numero})`,
+        })),
+    ];
+
+    const anneeItems = [
+        { id: '', label: '— Toutes les années —' },
+        ...annees.map((annee) => ({
+            id: annee,
+            label: annee.toString(),
+        })),
+    ];
 
     const applyFilters = () => {
         get(route('publications'), {
@@ -23,6 +40,19 @@ export default function Index({ articles, volumes, annees, filters }) {
             preserveState: true,
             preserveScroll: true,
         });
+    };
+
+    const handleSearch = () => {
+        get(route('publications'), {
+            preserveState: true,
+            preserveScroll: true,
+        });
+    };
+
+    const handleKeyPress = (e) => {
+        if (e.key === 'Enter') {
+            handleSearch();
+        }
     };
 
     return (
@@ -42,63 +72,71 @@ export default function Index({ articles, volumes, annees, filters }) {
 
                 <div className="rounded-xl bg-white p-6 shadow-sm">
                     <div className="space-y-4">
-                        <div className="grid gap-4 lg:grid-cols-4">
+                        {/* Filters Row */}
+                        <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
                             <div>
-                                <label className="block text-sm font-medium text-gray-700">Filtrer par Volume</label>
-                                <select
-                                    value={data.volume_id}
-                                    onChange={(e) => setData('volume_id', e.target.value)}
-                                    className="mt-1 block w-full rounded-md border-gray-300 bg-white px-3 py-2 shadow-sm focus:border-slate-500 focus:ring-slate-500"
+                                <Select
+                                    label="Filtrer par Volume"
+                                    placeholder="— Tous les volumes —"
+                                    selectedKey={data.volume_id}
+                                    onSelectionChange={(key) => setData('volume_id', key)}
+                                    items={volumeItems}
                                 >
-                                    <option value="">— Tous les volumes —</option>
-                                    {volumes.map((volume) => (
-                                        <option key={volume.id} value={volume.id}>
-                                            {volume.titre} ({volume.annee} — N°{volume.numero})
-                                        </option>
-                                    ))}
-                                </select>
+                                    {(item) => <Select.Item key={item.id}>{item.label}</Select.Item>}
+                                </Select>
                             </div>
                             <div>
-                                <label className="block text-sm font-medium text-gray-700">Filtrer par Année</label>
-                                <select
-                                    value={data.annee}
-                                    onChange={(e) => setData('annee', e.target.value)}
-                                    className="mt-1 block w-full rounded-md border-gray-300 bg-white px-3 py-2 shadow-sm focus:border-slate-500 focus:ring-slate-500"
+                                <Select
+                                    label="Filtrer par Année"
+                                    placeholder="— Toutes les années —"
+                                    selectedKey={data.annee}
+                                    onSelectionChange={(key) => setData('annee', key)}
+                                    items={anneeItems}
                                 >
-                                    <option value="">— Toutes les années —</option>
-                                    {annees.map((annee) => (
-                                        <option key={annee} value={annee}>{annee}</option>
-                                    ))}
-                                </select>
+                                    {(item) => <Select.Item key={item.id}>{item.label}</Select.Item>}
+                                </Select>
                             </div>
-                            <div>
+                            <div className="md:col-span-2 lg:col-span-1">
                                 <label className="block text-sm font-medium text-gray-700">Rechercher</label>
-                                <input
-                                    type="text"
-                                    value={data.search}
-                                    onChange={(e) => setData('search', e.target.value)}
-                                    placeholder="Titre ou auteur..."
-                                    className="mt-1 block w-full rounded-md border-gray-300 bg-white px-3 py-2 shadow-sm focus:border-slate-500 focus:ring-slate-500"
-                                />
+                                <div className="relative mt-1">
+                                    <input
+                                        type="text"
+                                        value={data.search}
+                                        onChange={(e) => setData('search', e.target.value)}
+                                        onKeyPress={handleKeyPress}
+                                        placeholder="Titre ou auteur..."
+                                        className="block w-full rounded-md border-gray-300 bg-white pr-10 pl-3 py-2 shadow-sm focus:border-slate-500 focus:ring-slate-500"
+                                    />
+                                    <button
+                                        type="button"
+                                        onClick={handleSearch}
+                                        disabled={processing}
+                                        className="absolute inset-y-0 right-0 flex items-center pr-3 text-gray-400 hover:text-gray-600 disabled:opacity-50"
+                                    >
+                                        <Search className="h-4 w-4" />
+                                    </button>
+                                </div>
                             </div>
-                            <div className="lg:col-span-2 flex flex-col justify-end gap-3 sm:flex-row">
-                                <button
-                                    type="button"
-                                    onClick={applyFilters}
-                                    disabled={processing}
-                                    className="inline-flex items-center rounded-md bg-gray-800 px-3 py-2 text-sm font-medium text-white hover:bg-gray-700 disabled:opacity-50"
-                                >
-                                    Appliquer les filtres
-                                </button>
-                                <button
-                                    type="button"
-                                    onClick={clearFilters}
-                                    disabled={processing}
-                                    className="inline-flex items-center rounded-md border border-gray-300 bg-white px-3 py-2 text-sm font-medium text-gray-700 hover:bg-gray-50 disabled:opacity-50"
-                                >
-                                    Effacer les filtres
-                                </button>
-                            </div>
+                        </div>
+
+                        {/* Action Buttons */}
+                        <div className="flex flex-col gap-3 sm:flex-row sm:justify-end">
+                            <button
+                                type="button"
+                                onClick={applyFilters}
+                                disabled={processing}
+                                className="inline-flex items-center justify-center rounded-md bg-gray-800 px-4 py-2 text-sm font-medium text-white hover:bg-gray-700 disabled:opacity-50"
+                            >
+                                Appliquer les filtres
+                            </button>
+                            <button
+                                type="button"
+                                onClick={clearFilters}
+                                disabled={processing}
+                                className="inline-flex items-center justify-center rounded-md border border-gray-300 bg-white px-4 py-2 text-sm font-medium text-gray-700 hover:bg-gray-50 disabled:opacity-50"
+                            >
+                                Effacer les filtres
+                            </button>
                         </div>
                     </div>
 

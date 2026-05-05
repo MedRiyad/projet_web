@@ -31,7 +31,7 @@ class CreateRoleToken extends Command
         $limit = $this->option('limit');
 
         // Validate role exists
-        $validRoles = ['admin', 'editeur', 'reviewer', 'auteur', 'viewer'];
+        $validRoles = ['admin', 'reviewer', 'auteur', 'viewer'];
         if (!in_array($role, $validRoles)) {
             $this->error("Invalid role. Valid roles are: " . implode(', ', $validRoles));
             return 1;

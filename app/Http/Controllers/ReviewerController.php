@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Review;
 use App\Models\Article;
+use App\Notifications\ArticleStatutChange;
 use Illuminate\Http\Request;
 use Inertia\Inertia;
 use Inertia\Response;
@@ -32,6 +33,17 @@ class ReviewerController extends Controller
             'commentaire' => $request->commentaire,
             'decision'    => $request->decision,
         ]);
+
+        $article = $review->article;
+        $articleStatus = match ($request->decision) {
+            'accepte' => 'accepte',
+            'accepte_correction' => 'correction',
+            'rejete' => 'rejete',
+            default => $article->statut,
+        };
+
+        $article->update(['statut' => $articleStatus]);
+        $article->auteur->notify(new ArticleStatutChange($article));
 
         return redirect()->route('reviewer.index')
             ->with('success', 'Évaluation soumise avec succès !');

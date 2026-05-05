@@ -3,9 +3,9 @@ import { CheckCircle2, AlertTriangle } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
 const styles = {
-  success: 'border-emerald-200 bg-emerald-50 text-emerald-900',
-  error: 'border-red-200 bg-red-50 text-red-900',
-  info: 'border-blue-200 bg-blue-50 text-blue-900',
+  success: 'border-badge-success-border bg-badge-success-bg text-badge-success-text',
+  error: 'border-badge-danger-border bg-badge-danger-bg text-badge-danger-text',
+  info: 'border-badge-info-border bg-badge-info-bg text-badge-info-text',
 };
 
 export default function FlashMessage({ message, type = 'success', duration = 5000 }) {

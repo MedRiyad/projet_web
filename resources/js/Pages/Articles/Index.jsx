@@ -19,7 +19,7 @@ function CorrectionForm({ article }) {
 
     return (
         <form onSubmit={submit} className="flex flex-col gap-3 rounded border border-yellow-200 bg-yellow-50 p-4">
-            <label className="text-sm font-medium text-gray-700">Soumettre correction</label>
+            <label className="text-sm font-medium text-input-label">Soumettre correction</label>
             <input
                 type="file"
                 accept="application/pdf"
@@ -76,8 +76,8 @@ export default function Index({ articles }) {
                                 ) : (
                                     articles.map((article) => (
                                         <tr key={article.id}>
-                                            <td className="px-4 py-4 text-sm text-gray-700">{article.id}</td>
-                                            <td className="px-4 py-4 text-sm text-gray-700">{article.titre}</td>
+                                            <td className="px-4 py-4 text-sm text-table-text">{article.id}</td>
+                                            <td className="px-4 py-4 text-sm text-table-text">{article.titre}</td>
                                             <td className="px-4 py-4 text-sm">
                                                 <span className={`inline-flex rounded-full px-2 py-1 text-xs font-semibold ${
                                                     article.statut === 'soumis'
@@ -93,15 +93,15 @@ export default function Index({ articles }) {
                                                     {article.statut === 'correction' ? 'Correction demandée' : article.statut.replace('_', ' ')}
                                                 </span>
                                             </td>
-                                            <td className="px-4 py-4 text-sm text-gray-700">
+                                            <td className="px-4 py-4 text-sm text-table-text">
                                                 {new Date(article.created_at).toLocaleDateString('fr-FR')}
                                             </td>
-                                            <td className="px-4 py-4 text-sm text-gray-700 flex items-center gap-2">
+                                            <td className="px-4 py-4 text-sm text-table-text flex items-center gap-2">
                                                 <a
                                                     href={`/storage/${article.fichier_pdf}`}
                                                     target="_blank"
                                                     rel="noreferrer"
-                                                    className="inline-flex items-center rounded-md border border-slate-300 bg-slate-50 px-3 py-1.5 text-sm text-slate-700 hover:bg-slate-100"
+                                                    className="inline-flex items-center rounded-md border border-button-secondary-border bg-button-secondary-bg px-3 py-1.5 text-sm text-button-secondary-color hover:bg-button-secondary-hover-bg"
                                                 >
                                                     Lire
                                                 </a>

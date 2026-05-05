@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Copy, Trash2, X } from 'lucide-react';
+import { Select } from '@/components/base/select/select';
 
 export default function TokenManager() {
     const [tokens, setTokens] = useState([]);
@@ -12,6 +13,13 @@ export default function TokenManager() {
         role_name: 'auteur',
         uses_limit: '',
     });
+
+    const roleItems = [
+        { id: 'auteur', label: 'Auteur' },
+        { id: 'reviewer', label: 'Évaluateur (Reviewer)' },
+        { id: 'admin', label: 'Admin' },
+        { id: 'viewer', label: 'Lecteur' },
+    ];
 
     useEffect(() => {
         fetchTokens();
@@ -114,22 +122,18 @@ export default function TokenManager() {
                     <h3 className="mb-4 text-lg font-semibold text-slate-900">Créer un nouveau jeton</h3>
                     <form onSubmit={createToken} className="space-y-4">
                         <div>
-                            <label className="block text-sm font-medium text-slate-700">Rôle</label>
-                            <select
-                                value={formData.role_name}
-                                onChange={(e) => setFormData({ ...formData, role_name: e.target.value })}
-                                className="mt-1 block w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-slate-500 focus:ring-slate-500"
+                            <label className="block text-sm font-medium text-input-label">Rôle</label>
+                            <Select
+                                selectedKey={formData.role_name}
+                                onSelectionChange={(key) => setFormData({ ...formData, role_name: key })}
+                                items={roleItems}
                             >
-                                <option value="auteur">Auteur</option>
-                                <option value="reviewer">Évaluateur (Reviewer)</option>
-                                <option value="editeur">Éditeur</option>
-                                <option value="admin">Admin</option>
-                                <option value="viewer">Lecteur</option>
-                            </select>
+                                {(item) => <Select.Item key={item.id}>{item.label}</Select.Item>}
+                            </Select>
                         </div>
 
                         <div>
-                            <label className="block text-sm font-medium text-slate-700">
+                            <label className="block text-sm font-medium text-input-label">
                                 Nombre d'utilisations (optionnel)
                             </label>
                             <input
@@ -138,7 +142,7 @@ export default function TokenManager() {
                                 value={formData.uses_limit}
                                 onChange={(e) => setFormData({ ...formData, uses_limit: e.target.value })}
                                 placeholder="Laisser vide pour illimité"
-                                className="mt-1 block w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-slate-500 focus:ring-slate-500"
+                                className="mt-1 block w-full rounded-lg border border-input-border px-3 py-2 text-sm focus:border-input-border-focus focus:ring-input-ring-focus"
                             />
                         </div>
 
